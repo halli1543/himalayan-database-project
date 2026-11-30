@@ -1,7 +1,7 @@
 -- 1 provide a query showing info about annapurna 1
 SELECT * 
 FROM peaks 
-WHERE "PEAKID,C,4" = 'ANN1'
+WHERE "PEAKID,C,4" = 'AMAD'
 -- 2 provide a query showing all peaks above 8000 meters
 SELECT * 
 FROM peaks 
@@ -14,7 +14,7 @@ WHERE "PEAKID,C,4" = 'ANN2'
 SELECT COUNT(*), "YEAR,C,4", "SPONSOR,C,70" 
 FROM exped 
 GROUP BY "SPONSOR,C,70"
-LIMIT 10;
+LIMIT 10
 -- 5 provide a query showing the number of expeditions bewtween 1950 and 1960
 SELECT COUNT(*)
 FROM exped 
@@ -34,4 +34,18 @@ SELECT COUNT(*), "PCOUNTRY,C,70"
 FROM peaks 
 GROUP BY "PCOUNTRY,C,70"
 ORDER BY COUNT(*) DESC 
--- 9 provide a query 
+-- 9 provide a query how many people have climbed annapurna 1 or tried too
+SELECT COUNT(*) 
+FROM members  
+WHERE "PEAKID,C,4" = 'ANN1'
+-- 10 provide a query showing who is the oldest person to climb a mountain in the nepal himalayas
+SELECT *,  MAX("CALCAGE,N,2,0") 
+AS ol
+
+
+
+
+
+SELECT *, MAX(views) 
+AS most_watched_movie 
+FROM view_summary
