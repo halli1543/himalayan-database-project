@@ -1,7 +1,7 @@
 -- 1 provide a query showing info about annapurna 1
 SELECT * 
 FROM peaks 
-WHERE "PEAKID,C,4" = 'AMAD'
+WHERE "PEAKID,C,4" = 'ANN1'
 -- 2 provide a query showing all peaks above 8000 meters
 SELECT * 
 FROM peaks 
@@ -19,13 +19,13 @@ LIMIT 10
 SELECT COUNT(*)
 FROM exped 
 WHERE "YEAR,C,4" BETWEEN '1950' AND '1960' 
--- 6 provide a query showing what countries have climbed or tried to climb a mountain in the himalayas
+-- 6 provide a query showing what countries have climbed or tried to climb a mountain in the nepal himalayas
 SELECT COUNT(*), "NATION,C,20" 
 FROM exped 
 GROUP BY "NATION,C,20" 
 ORDER BY COUNT(*) DESC
 -- 7 provide a query showing how many expeditions were Abandoned 
-SELECT COUNT(*), "YEAR,C,4", "TERMNOTE,C,140", "HIGHPOINT,N,4,0" 
+SELECT COUNT(*), "YEAR,C,4",  "TERMNOTE,C,140"  
 FROM exped 
 GROUP BY "TERMNOTE,C,140" 
 ORDER BY COUNT(*) DESC
@@ -34,18 +34,19 @@ SELECT COUNT(*), "PCOUNTRY,C,70"
 FROM peaks 
 GROUP BY "PCOUNTRY,C,70"
 ORDER BY COUNT(*) DESC 
+LIMIT 10
 -- 9 provide a query how many people have climbed annapurna 1 or tried too
 SELECT COUNT(*) 
 FROM members  
 WHERE "PEAKID,C,4" = 'ANN1'
 -- 10 provide a query showing who is the oldest person to climb a mountain in the nepal himalayas
 SELECT *,  MAX("CALCAGE,N,2,0") 
-AS ol
-
-
-
-
-
-SELECT *, MAX(views) 
-AS most_watched_movie 
-FROM view_summary
+FROM members
+-- 11 provide a query showing the number of female climbers
+SELECT COUNT(*), "SEX,C,1" 
+FROM members 
+WHERE "SEX,C,1" = 'F'
+-- 12 provide a query showing the average height of mountains in the nepal himalayas
+SELECT  AVG("HEIGHTM,N,4,0") 
+FROM peaks
+-- 13 provide a query 
