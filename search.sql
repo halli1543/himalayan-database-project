@@ -18,7 +18,7 @@ LIMIT 10
 -- 5 provide a query showing the number of expeditions bewtween 1950 and 1960
 SELECT COUNT(*)
 FROM exped 
-WHERE "YEAR,C,4" BETWEEN '1991' AND '2025' 
+WHERE "YEAR,C,4" BETWEEN '1950' AND '1960' 
 -- 6 provide a query showing what countries have climbed or tried to climb a mountain in the nepal himalayas
 SELECT COUNT(*), "NATION,C,20" 
 FROM exped 
@@ -30,7 +30,7 @@ FROM exped
 GROUP BY "TERMNOTE,C,140" 
 ORDER BY COUNT(*) DESC
 -- 8 provide a query showing the countries that have the most first summits
-SELECT COUNT(*), "PCOUNTRY,C,70"  
+SELECT COUNT(*),"PCOUNTRY,C,70" 
 FROM peaks 
 GROUP BY "PCOUNTRY,C,70"
 ORDER BY COUNT(*) DESC 
@@ -43,7 +43,7 @@ WHERE "PEAKID,C,4" = 'ANN1'
 SELECT *,  MAX("CALCAGE,N,2,0") 
 FROM members
 -- 11 provide a query showing the number of female climbers
-SELECT COUNT(*), "SEX,C,1" 
+SELECT COUNT(*) AS female_climbers
 FROM members 
 WHERE "SEX,C,1" = 'F'
 -- 12 provide a query showing the average height of mountains in the nepal himalayas
@@ -53,4 +53,10 @@ FROM peaks
 SELECT COUNT(*), "CITIZEN,C,25" 
 FROM members 
 GROUP BY "CITIZEN,C,25" 
-ORDER BY COUNT(*) DESC  
+ORDER BY COUNT(*) DESC   
+-- 14 provide a query shwoing what routes expeditions took
+SELECT m."EXPID,C,9", "ROUTE1,C,55"
+FROM exped
+JOIN members m
+ON exped."EXPID,C,9" = m."EXPID,C,9"
+-- 15 provide a query showing
