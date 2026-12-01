@@ -55,8 +55,14 @@ FROM members
 GROUP BY "CITIZEN,C,25" 
 ORDER BY COUNT(*) DESC   
 -- 14 provide a query shwoing what routes expeditions took
-SELECT m."EXPID,C,9", "ROUTE1,C,55"
+SELECT DISTINCT m."EXPID,C,9", "ROUTE1,C,55"
 FROM exped
 JOIN members m
 ON exped."EXPID,C,9" = m."EXPID,C,9"
--- 15 provide a query showing
+LIMIT 10
+-- 15 provide a query showing how long people were climbing
+SELECT DISTINCT m."EXPID,C,9", "BCDATE,D", "SMTDATE,D"
+FROM exped
+JOIN members m
+ON exped."EXPID,C,9" = m."EXPID,C,9"
+LIMIT 10 
