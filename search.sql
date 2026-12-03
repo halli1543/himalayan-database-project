@@ -36,7 +36,7 @@ GROUP BY "PCOUNTRY,C,70"
 ORDER BY COUNT(*) DESC 
 LIMIT 10
 -- 9 provide a query how many people have climbed annapurna 1 or tried too
-SELECT COUNT(*) 
+SELECT COUNT(*) AS annpurna1_climbers
 FROM members  
 WHERE "PEAKID,C,4" = 'ANN1'
 -- 10 provide a query showing who is the oldest person to climb a mountain in the nepal himalayas
@@ -65,4 +65,10 @@ SELECT DISTINCT m."EXPID,C,9", "BCDATE,D", "SMTDATE,D"
 FROM exped
 JOIN members m
 ON exped."EXPID,C,9" = m."EXPID,C,9"
+LIMIT 10 
+-- 16 provide a query showing the sponsor, leader name, peak name, and what route an expedition took
+SELECT DISTINCT p."PEAKID,C,4", "PKNAME,C,70", "EXPID,C,9", "SPONSOR,C,70", "ROUTE1,C,55", "LEADERS,C,70"
+FROM exped
+JOIN peaks p 
+ON exped."PEAKID,C,4" = p."PEAKID,C,4"
 LIMIT 10 
