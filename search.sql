@@ -36,7 +36,7 @@ GROUP BY "PCOUNTRY,C,70"
 ORDER BY COUNT(*) DESC 
 LIMIT 10
 -- 9 provide a query how many people have climbed annapurna 1 or tried too
-SELECT COUNT(*) AS annpurna1_climbers
+SELECT COUNT(*) AS annpurna_1_climbers
 FROM members  
 WHERE "PEAKID,C,4" = 'ANN1'
 -- 10 provide a query showing who is the oldest person to climb a mountain in the nepal himalayas
@@ -61,7 +61,7 @@ JOIN members m
 ON exped."EXPID,C,9" = m."EXPID,C,9"
 LIMIT 10
 -- 15 provide a query showing how long people were climbing
-SELECT DISTINCT m."EXPID,C,9", "BCDATE,D", "SMTDATE,D"
+SELECT DISTINCT  m."EXPID,C,9", "BCDATE,D", "SMTDATE,D"
 FROM exped
 JOIN members m
 ON exped."EXPID,C,9" = m."EXPID,C,9"
@@ -71,4 +71,9 @@ SELECT DISTINCT p."PEAKID,C,4", "PKNAME,C,70", "EXPID,C,9", "SPONSOR,C,70", "ROU
 FROM exped
 JOIN peaks p 
 ON exped."PEAKID,C,4" = p."PEAKID,C,4"
-LIMIT 10 
+LIMIT 5
+OFFSET 165
+-- 17 provide a query showing the first woman to climb mount everst junko tabei
+SELECT * 
+FROM members
+WHERE "FNAME,C,35" = 'Junko' 
