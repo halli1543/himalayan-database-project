@@ -9,6 +9,10 @@ FROM peaks
 WHERE heightm > 8000
 ORDER BY heightm DESC;
 -- 3 provide a query showing all expeditions on annapurna 2
+SELECT *
+FROM exped
+WHERE peakid = 'ANN2'
+-- 4 provide a query showing sponsors
 -- Systir mín bjó til þennan kóða.
 SELECT sponsor, COUNT(*) AS expeditions
 FROM exped
@@ -17,10 +21,6 @@ GROUP BY sponsor
 ORDER BY expeditions DESC
 LIMIT 10;
 
-SELECT *
-FROM exped
-WHERE peakid = 'ANN2'
--- 4 provide a query showing sponsors
 SELECT COUNT(*), year, sponsor
 FROM exped
 GROUP BY sponsor
@@ -56,15 +56,15 @@ SELECT COUNT(*) AS annpurna_1_climbers
 FROM members
 WHERE peakid = 'ANN1'
 -- 10 provide a query showing who is the oldest person to climb a mountain in the nepal himalayas
-SELECT *,  MAX(calcage)
-FROM members
-
 -- Systir mín bjó til þennan kóða.
 SELECT fname, lname, citizen, calcage, peakid, msmtdate1
 FROM members
 WHERE msuccess = 1
 ORDER BY calcage DESC
 LIMIT 5;
+
+SELECT *,  MAX(calcage)
+FROM members
 -- 11 provide a query showing the number of female climbers
 SELECT COUNT(*) AS female_climbers
 FROM members 
@@ -78,6 +78,7 @@ FROM members
 GROUP BY citizen
 ORDER BY COUNT(*) DESC
 LIMIT 10
+
 --Systir mín bjó til þennan kóða.
 SELECT nation, COUNT(*) AS expeditions
 FROM exped
@@ -101,16 +102,15 @@ SELECT DISTINCT p.peakid, pkname, expid, sponsor, route1, leaders
 FROM exped
 JOIN peaks p
 ON exped.peakid = p.peakid
-
 -- 17 provide a query showing the first woman to climb mount everst junko tabei
 SELECT *
 FROM members
 WHERE fname = 'Junko'
--- Systir mín bjó til þennan kóða.
-SELECT m.myear, p.pkname, m.leader, m.msuccess, m.msmtdate1
-FROM members m
-JOIN peaks p ON m.peakid = p.peakid
-WHERE m.lname = 'Hargreaves'
-ORDER BY m.myear
 
-;
+-- Systir mín bjó til þennan kóða.
+SELECT m.myear, p.pkname, leader, msuccess, msmtdate1
+FROM members m
+JOIN peaks p 
+ON m.peakid = p.peakid
+WHERE m.fname = 'Junko' AND m.lname = 'Tabei'
+ORDER BY m.myear;
